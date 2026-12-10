@@ -1,0 +1,25 @@
+﻿# Python
+venv/
+**/venv/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+**/node_modules/
+
+# Credentials and secrets
+*.pem
+*.ppk
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated archives
+*.zip

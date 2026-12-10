@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AWS Deployment Project</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 60px;
+            background: #f1f5f9;
+        }
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            max-width: 500px;
+            margin: auto;
+        }
+        button {
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AWS Deployment Project</h1>
+        <h3>Flask + Express Application</h3>
+        <p>Frontend Status: Running</p>
+        <button onclick="checkBackend()">Check Backend</button>
+        <p id="result">Waiting for backend check...</p>
+    </div>
+
+    <script>
+        async function checkBackend() {
+            const result = document.getElementById("result");
+
+            try {
+                const response = await fetch("/api/status");
+                const data = await response.json();
+
+                result.innerText = JSON.stringify(data);
+
+            } catch (error) {
+                result.innerText = "Backend connection failed";
+            }
+        }
+    </script>
+</body>
+</html>
